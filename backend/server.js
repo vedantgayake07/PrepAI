@@ -1,6 +1,8 @@
 require("dotenv").config();
 
 const connectDb = require("./src/config/db");
+require("./src/config/redis")
+
 const app = require("./src/app");
 
 async function connect() {

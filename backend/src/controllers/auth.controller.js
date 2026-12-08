@@ -1,6 +1,7 @@
 const userModel = require("../models/user.model")
 const bcryptjs = require("bcryptjs")
 const jwt = require("jsonwebtoken")
+const redis = require("../config/redis")
 
 /**
  * @name registerUserController 
@@ -103,5 +104,50 @@ async function loginUserController(req , res) {
     
 }
 
+/**
+ * @name logoutUserController
+ * @description logout the user 
+ */
+async function logoutUserController(req , res) {
+    const token = req.cookies.token
 
-module.exports= {registerUserController , loginUserController}
+    if(token)
+    {
+        const decoded = jwt.decode(token)
+
+        if(decoded && decoded.exp)
+        {
+            const currentTime = Math.floor(Date.now()/1000)
+            const remainingSeconds = decoded.exp - currentTime
+            if(remainingSeconds > 0)
+            {
+                await redis.set(`blacklist:${token}`,"true","EX",remainingSeconds)
+            }
+        }
+    }
+
+    res.status(200).json({
+        message : "user logged out successfully"
+    })
+}
+
+/**
+ * @name getMeUserController
+ * @description get user details
+ */
+async function getMeUserController(req , res) {
+
+    const user = await userModel.findById(req.user.id)
+
+    res.status(200).json({
+        message : "user details fetched successfully",
+        user : {
+            id : user._id,
+            userName : user.userName,
+            email : user.email
+        }
+    })
+    
+}
+
+module.exports= {registerUserController , loginUserController , logoutUserController , getMeUserController}
