@@ -135,7 +135,10 @@ async function generateInterviewReport({
 }
 
 async function generatePdfFromHtml(htmlContent) {
-  const browser = await puppeteer.launch();
+  const browser = await puppeteer.launch({
+    headless: true,
+    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+  });
   const page = await browser.newPage();
 
   await page.setContent(htmlContent, { waitUntil: "networkidle0" });
@@ -167,7 +170,6 @@ async function generateResumePdf({ resume, selfDescription, jobDescription }) {
     },
     required: ["html"],
   };
-
 
   const prompt = `Generate a clean, professional, ATS-friendly resume in valid HTML with embedded CSS tailored to the target job description.
 - Keep it concise so it fits cleanly on 1 to 2 A4 pages.
