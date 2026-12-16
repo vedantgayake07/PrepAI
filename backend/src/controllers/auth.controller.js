@@ -8,16 +8,16 @@ const redis = require("../config/redis")
  * @description expects username , email and password to register a user
  */
 async function registerUserController(req , res){
-    const {userName , email , password} = req.body
+    const {username , email , password} = req.body
 
-    if(!userName || !email || !password){
+    if(!username || !email || !password){
         return res.status(400).json({
             message : "Please provide username , email and password"
         })
     }  
 
     const isUserExist = await userModel.findOne({
-        $or: [{userName},{email}]
+        $or: [{username},{email}]
     })
 
     if(isUserExist)
@@ -30,13 +30,13 @@ async function registerUserController(req , res){
     const hash = await bcryptjs.hash( password , 10)
 
     const user = await userModel.create({
-        userName , 
+        username , 
         email ,
         password : hash
     }) 
 
     const token = jwt.sign(
-        {id:user._id , userName : user.userName},
+        {id:user._id , username : user.username},
         process.env.JWT_SECRET,
         {expiresIn : "1d"}
     )
@@ -47,7 +47,7 @@ async function registerUserController(req , res){
         message : "user created ",
         user : {
             id : user._id,
-            userName : user.userName,
+            userName : user.username,
             email : user.email
         }
     })
@@ -97,7 +97,7 @@ async function loginUserController(req , res) {
         message : "user logged in successfully",
         user:{
             id:user._id,
-            userName : user.userName ,
+            username : user.username ,
             email : user.email
         }
     })
@@ -143,7 +143,7 @@ async function getMeUserController(req , res) {
         message : "user details fetched successfully",
         user : {
             id : user._id,
-            userName : user.userName,
+            username : user.username,
             email : user.email
         }
     })
