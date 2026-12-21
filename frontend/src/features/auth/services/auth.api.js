@@ -40,7 +40,7 @@ export async function logout() {
 
 export async function getme() {
   try {
-    const response = await api.get("http://localhost:3000/api/auth/get-me");
+    const response = await api.get("/api/auth/get-me");
     return response.data;
   } catch (error) {
     console.log(error);
