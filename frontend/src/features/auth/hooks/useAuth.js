@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import { useContext, useEffect } from "react";
 import { AuthContext } from "../auth.context";
 import { login, register, logout, getme } from "../services/auth.api";
@@ -35,6 +36,7 @@ export const useAuth = () => {
   const handleLogout = async () => {
     setloading(true);
     try {
+      // eslint-disable-next-line no-unused-vars
       const data = await logout();
       setUser(null);
     } catch (error) {
