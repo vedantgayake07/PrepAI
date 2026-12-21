@@ -12,7 +12,7 @@ export const useAuth = () => {
 
       setUser(data.user);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     } finally {
       setloading(false);
     }
@@ -26,7 +26,7 @@ export const useAuth = () => {
 
       setUser(data.user);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     } finally {
       setloading(false);
     }
@@ -38,7 +38,7 @@ export const useAuth = () => {
       const data = await logout();
       setUser(null);
     } catch (error) {
-      console.log(error)
+      console.log(error);
     } finally {
       setloading(false);
     }
@@ -48,16 +48,20 @@ export const useAuth = () => {
     const getAndSetUser = async () => {
       try {
         const data = await getme();
-        setUser(data.user);
+        if (data?.user) {
+          setUser(data.user);
+        } else {
+          setUser(null);
+        }
       } catch (error) {
-        console.log(error);
+        setUser(null);
       } finally {
         setloading(false);
       }
     };
 
     getAndSetUser();
-  },[]);
+  }, []);
 
   return { user, loading, handleLogin, handleLogout, handleRegister };
 };
